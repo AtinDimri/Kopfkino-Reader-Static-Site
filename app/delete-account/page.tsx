@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import Callout from "@/components/Callout";
 import LegalShell, { type TocEntry } from "@/components/LegalShell";
-import Placeholder from "@/components/Placeholder";
-import { PLACEHOLDERS, SITE } from "@/lib/site";
+import MailLink from "@/components/MailLink";
+import { DELETION_SUBJECT, DEVELOPER, SITE } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Account and Data Deletion",
@@ -28,12 +27,12 @@ const toc: TocEntry[] = [
 
 const steps = [
   <>
-    Send an email to <Placeholder>{PLACEHOLDERS.supportEmail}</Placeholder>.
+    Send an email to <MailLink subject={DELETION_SUBJECT} />.
   </>,
   <>
     Use the subject:{" "}
     <strong className="font-sans text-[0.95em] text-ink">
-      KopfKino Account Deletion Request
+      {DELETION_SUBJECT}
     </strong>
     .
   </>,
@@ -128,8 +127,7 @@ export default function DeleteAccountPage() {
         until their backup retention cycles expire.
       </p>
       <p>
-        <strong>Retention period:</strong>{" "}
-        <Placeholder>{PLACEHOLDERS.retentionPeriod}</Placeholder>
+        <strong>Retention period:</strong> {DEVELOPER.retentionPeriod}.
       </p>
 
       <h2 id="locally-stored-books">Locally Stored Books</h2>
@@ -143,16 +141,9 @@ export default function DeleteAccountPage() {
       <h2 id="processing-time">Processing Time</h2>
       <p>
         Verified account deletion requests will be processed within{" "}
-        <Placeholder>{PLACEHOLDERS.processingPeriod}</Placeholder>.
+        {DEVELOPER.processingPeriod} of verification.
       </p>
       <p>If additional verification is required, you will be contacted.</p>
-
-      <Callout title="Developer verification required" tone="ember">
-        The retention period and processing time above must be replaced with
-        values the deletion process can actually meet before this page is
-        submitted with the Google Play listing. Do not state a period that is
-        not implemented.
-      </Callout>
 
       <h2 id="contact">Contact</h2>
       <ul>
@@ -160,12 +151,10 @@ export default function DeleteAccountPage() {
           <strong>App:</strong> {SITE.name}
         </li>
         <li>
-          <strong>Email:</strong>{" "}
-          <Placeholder>{PLACEHOLDERS.supportEmail}</Placeholder>
+          <strong>Email:</strong> <MailLink subject={DELETION_SUBJECT} />
         </li>
         <li>
-          <strong>Developer:</strong>{" "}
-          <Placeholder>{PLACEHOLDERS.developerName}</Placeholder>
+          <strong>Developer:</strong> {DEVELOPER.name}
         </li>
       </ul>
       <p>

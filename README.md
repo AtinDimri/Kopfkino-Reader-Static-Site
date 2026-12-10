@@ -26,27 +26,40 @@ authentication, and work on direct access and refresh.
 - **Tailwind CSS 4** — theme tokens in `app/globals.css`
 - No backend, no database, no analytics, no third-party scripts
 
-## ⚠️ Placeholders that must be filled before Google Play submission
+## Developer details
 
-All of them live in one place: **`lib/site.ts` → `PLACEHOLDERS`**. Edit that
-object and every page updates. They render on the site with a dashed amber
-outline so they cannot ship unnoticed.
+Contact details and the published handling periods live in one place:
+**`lib/site.ts` → `DEVELOPER`**. Changing a value there updates every page.
 
-| Key                | Current value                                       | Needed |
-| ------------------ | --------------------------------------------------- | ------ |
-| `supportEmail`     | `[OFFICIAL SUPPORT EMAIL]`                          | The real support inbox. Appears on `/privacy`, `/delete-account`, `/contact` and the footer. |
-| `developerName`    | `[DEVELOPER NAME]`                                  | The developer/publisher name as it appears on the Play listing. |
-| `retentionPeriod`  | `[INSERT VERIFIED RETENTION PERIOD]`                | How long data is retained after a deletion request. Must match what the backend actually does. |
-| `processingPeriod` | `[INSERT REALISTIC AND IMPLEMENTED PROCESSING PERIOD]` | How long a verified deletion request takes to process. |
+| Key                | Value                      |
+| ------------------ | -------------------------- |
+| `supportEmail`     | `Kopfkino.review@gmail.com` |
+| `name`             | `Atin Dimri`               |
+| `retentionPeriod`  | `15 days`                  |
+| `processingPeriod` | `15 days`                  |
 
-Two further items need developer confirmation and are flagged inline on the
-pages themselves:
+The support address renders as a `mailto:` link everywhere, and on
+`/delete-account` it prefills the subject line from `DELETION_SUBJECT`.
 
-1. **`/privacy` §3** — the exact third-party services (Firebase products, Google
-   APIs, and specifically **which AI provider(s)**) must be verified against the
-   Android implementation, and each AI provider named explicitly.
-2. **`/delete-account`** — the retention and processing periods must be values
-   the deletion process can actually meet.
+> The two periods are published commitments. If the actual deletion process
+> cannot meet 15 days, change the values here rather than letting the page
+> state something that is not implemented.
+
+## Third-party services disclosed
+
+Confirmed by the developer; `/privacy` §3 is the complete list:
+
+| Service | Used for |
+| ------- | -------- |
+| Firebase Authentication | Account sign-in |
+| Cloud Firestore | Cloud sync of reading and learning records |
+| Google Sign-In | Authentication |
+| Google Drive | User-authorised book backup and restore |
+| **Google Gemini** | Summaries, flashcards, word meanings, paraphrased explanations |
+
+If the app starts calling another service that processes user data, add it to
+`/privacy` §3 before shipping that release — an undisclosed processor is a
+common Data Safety rejection.
 
 ## Google Play compliance notes
 

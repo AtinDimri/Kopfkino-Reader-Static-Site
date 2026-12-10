@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import MailLink from "@/components/MailLink";
 import Ornament from "@/components/Ornament";
-import Placeholder from "@/components/Placeholder";
-import { PLACEHOLDERS, SITE } from "@/lib/site";
+import { DELETION_SUBJECT, DEVELOPER, SITE } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -54,15 +54,15 @@ export default function ContactPage() {
           <p className="font-sans text-[0.7rem] font-semibold uppercase tracking-[0.18em] text-ink-faint">
             Email
           </p>
-          <p className="mt-3 text-[1.05rem] text-ink">
-            <Placeholder>{PLACEHOLDERS.supportEmail}</Placeholder>
+          <p className="mt-3">
+            <MailLink className="text-[1.15rem] text-ink underline decoration-ember/50 decoration-1 underline-offset-[6px] transition-colors hover:text-ember-deep" />
           </p>
           <p className="mt-4 text-sm leading-relaxed text-ink-soft">
             Please write from the email address associated with your account and
             describe what you were doing when the problem appeared. For deletion
             requests, use the subject{" "}
             <span className="font-sans text-ink">
-              &ldquo;KopfKino Account Deletion Request&rdquo;
+              &ldquo;{DELETION_SUBJECT}&rdquo;
             </span>
             .
           </p>
@@ -101,9 +101,7 @@ export default function ContactPage() {
             <dt className="font-sans text-[0.7rem] font-semibold uppercase tracking-[0.18em] text-ink-faint">
               Developer
             </dt>
-            <dd className="mt-2 text-ink-soft">
-              <Placeholder>{PLACEHOLDERS.developerName}</Placeholder>
-            </dd>
+            <dd className="mt-2 text-ink-soft">{DEVELOPER.name}</dd>
           </div>
           <div>
             <dt className="font-sans text-[0.7rem] font-semibold uppercase tracking-[0.18em] text-ink-faint">

@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import Callout from "@/components/Callout";
 import LegalShell, { type TocEntry } from "@/components/LegalShell";
-import Placeholder from "@/components/Placeholder";
-import { PLACEHOLDERS, SITE } from "@/lib/site";
+import MailLink from "@/components/MailLink";
+import { DEVELOPER, SITE } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
@@ -90,8 +89,8 @@ export default function PrivacyPage() {
           submitted when using AI-powered features.
         </li>
         <li>
-          This information may be processed by third-party AI service providers
-          to generate requested explanations and insights.
+          This information is sent to Google Gemini, which generates the
+          requested summaries, flashcards, meanings and explanations.
         </li>
       </ul>
 
@@ -111,8 +110,8 @@ export default function PrivacyPage() {
 
       <h2 id="third-party-services">3. Third-Party Services</h2>
       <p>
-        {SITE.name} uses third-party services to provide certain features. These
-        may include:
+        {SITE.name} uses the following third-party services to provide certain
+        features:
       </p>
 
       <h3>Google Firebase</h3>
@@ -127,20 +126,16 @@ export default function PrivacyPage() {
         <li>Google Drive for user-authorised backup and restoration.</li>
       </ul>
 
-      <h3>AI service providers</h3>
+      <h3>AI service provider</h3>
       <ul>
         <li>
-          Third-party AI services may process information submitted through
-          AI-assisted features.
+          <strong>Google Gemini.</strong> {SITE.name} uses Google&rsquo;s Gemini
+          service to provide its AI-assisted features. Prompts, selected text
+          and relevant book excerpts are sent to Gemini in order to generate
+          summaries, flashcards, word meanings and paraphrased explanations,
+          and the generated result is returned to the app.
         </li>
       </ul>
-
-      <Callout title="Developer verification required" tone="ember">
-        The exact providers listed above, and the information each one
-        processes, must be verified against the Android application
-        implementation before this policy is submitted with the Google Play
-        listing. Name each AI provider explicitly once confirmed.
-      </Callout>
 
       <h2 id="data-storage-and-security">4. Data Storage and Security</h2>
       <p>
@@ -213,12 +208,10 @@ export default function PrivacyPage() {
           <strong>App:</strong> {SITE.name}
         </li>
         <li>
-          <strong>Developer:</strong>{" "}
-          <Placeholder>{PLACEHOLDERS.developerName}</Placeholder>
+          <strong>Developer:</strong> {DEVELOPER.name}
         </li>
         <li>
-          <strong>Email:</strong>{" "}
-          <Placeholder>{PLACEHOLDERS.supportEmail}</Placeholder>
+          <strong>Email:</strong> <MailLink />
         </li>
       </ul>
     </LegalShell>

@@ -1,7 +1,6 @@
 /**
- * Single source of truth for site copy, identity and the values that still
- * need developer confirmation. Fill in `PLACEHOLDERS` below and the whole
- * site (home, privacy, deletion, contact) updates.
+ * Single source of truth for site copy, brand identity and developer details.
+ * Changing a value here updates every page (home, privacy, deletion, contact).
  */
 
 export const SITE = {
@@ -27,17 +26,18 @@ export const SITE = {
   deletionEffectiveDate: "11 December 2026",
 } as const;
 
-/**
- * ⚠️ UNCONFIRMED VALUES — replace each string before submitting to Google Play.
- * These are rendered on the live site with a visible "needs confirmation" style
- * so they cannot be shipped unnoticed.
- */
-export const PLACEHOLDERS = {
-  supportEmail: "[OFFICIAL SUPPORT EMAIL]",
-  developerName: "[DEVELOPER NAME]",
-  retentionPeriod: "[INSERT VERIFIED RETENTION PERIOD]",
-  processingPeriod: "[INSERT REALISTIC AND IMPLEMENTED PROCESSING PERIOD]",
+/** Developer identity and the periods published on the deletion page. */
+export const DEVELOPER = {
+  supportEmail: "Kopfkino.review@gmail.com",
+  name: "Atin Dimri",
+  /** How long data may be retained after a verified deletion request. */
+  retentionPeriod: "15 days",
+  /** How long a verified deletion request takes to process. */
+  processingPeriod: "15 days",
 } as const;
+
+/** The subject line users are asked to use for deletion requests. */
+export const DELETION_SUBJECT = "KopfKino Account Deletion Request";
 
 export const NAV_LINKS = [
   { href: "/", label: "Home" },

@@ -1,6 +1,6 @@
 import Link from "next/link";
-import Placeholder from "@/components/Placeholder";
-import { PLACEHOLDERS, SITE } from "@/lib/site";
+import MailLink from "@/components/MailLink";
+import { SITE } from "@/lib/site";
 
 export default function SiteFooter() {
   return (
@@ -51,8 +51,8 @@ export default function SiteFooter() {
                   Contact &amp; support
                 </Link>
               </li>
-              <li className="text-ink-soft">
-                <Placeholder>{PLACEHOLDERS.supportEmail}</Placeholder>
+              <li>
+                <MailLink className="break-all text-ink-soft transition-colors hover:text-ember-deep" />
               </li>
             </ul>
           </div>
