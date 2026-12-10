@@ -12,7 +12,15 @@ export const SITE = {
     "More than a place to read. A space to understand, explore, and learn from every book.",
   seoDescription:
     "KopfKino is an Android EPUB and PDF reader with AI-assisted insights, contextual vocabulary learning and reading habit tracking. A cinema inside your mind.",
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://kopfkino.vercel.app",
+  /**
+   * Absolute origin used for canonical links, Open Graph tags, robots.txt and
+   * sitemap.xml. Set NEXT_PUBLIC_SITE_URL on the host (Vercel env var, or the
+   * GitHub Pages workflow) — the fallback is only a placeholder.
+   */
+  url: (process.env.NEXT_PUBLIC_SITE_URL ?? "https://kopfkino.vercel.app").replace(
+    /\/$/,
+    "",
+  ),
   platform: "Android",
   packageName: "com.kopfkino.reader",
   privacyEffectiveDate: "11 December 2026",

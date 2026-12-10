@@ -70,7 +70,17 @@ npm run build   # production build
 npm start       # serve the production build
 ```
 
-## Deployment (Vercel, free tier)
+## Deployment
+
+The project builds for two targets from the same source, selected by
+environment variables — no code changes needed for either.
+
+| Target | How | URL shape |
+| ------ | --- | --------- |
+| **Vercel** (recommended) | default build | `https://<project>.vercel.app/privacy` |
+| **GitHub Pages** | `STATIC_EXPORT=true` + `NEXT_PUBLIC_BASE_PATH` | `https://<user>.github.io/<repo>/privacy/` |
+
+### Option A — Vercel (free tier)
 
 The project is a standard Next.js app — no configuration needed.
 
@@ -89,6 +99,44 @@ NEXT_PUBLIC_SITE_URL = https://<your-project>.vercel.app
 ```
 
 then redeploy. Without it the code falls back to `https://kopfkino.vercel.app`.
+
+### Option B — GitHub Pages
+
+`.github/workflows/deploy-pages.yml` builds a fully static export and publishes
+it. It runs on every push to `main` and can be triggered manually.
+
+**Before it can run, Pages must be turned on by a repo admin:**
+
+1. **The repository must be public** — GitHub Pages is unavailable on private
+   repositories for GitHub Free. Either make it public, or use Vercel instead.
+2. **Settings → Pages → Build and deployment → Source: _GitHub Actions_.**
+3. Re-run the workflow (Actions → *Deploy to GitHub Pages* → *Run workflow*).
+
+The workflow derives `base_path` and `base_url` from
+`actions/configure-pages`, so the site works correctly under the
+`/<repo-name>/` subpath without hardcoding it.
+
+Build it locally the same way Pages does:
+
+```bash
+STATIC_EXPORT=true \
+NEXT_PUBLIC_BASE_PATH=/Kopfkino-Reader-Static-Site \
+NEXT_PUBLIC_SITE_URL=https://<user>.github.io/Kopfkino-Reader-Static-Site \
+npm run build
+# then serve ./out
+```
+
+`trailingSlash` is enabled for the export so every route is emitted as
+`<route>/index.html`, which direct access and refresh need on a plain static
+host. `404.html` is generated and picked up by Pages automatically.
+
+#### Which to choose
+
+Vercel gives a shorter, more professional URL for a Play Store listing
+(`kopfkino.vercel.app/privacy` vs
+`atindimri.github.io/Kopfkino-Reader-Static-Site/privacy/`) and works with the
+repository private. GitHub Pages is equally valid for Play compliance — both are
+public HTML over HTTPS — but requires a public repository.
 
 ## Editing content
 
